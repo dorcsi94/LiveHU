@@ -51,6 +51,18 @@
                 Width="220"
                 Height="45"/>
 
+            <Button
+                Name="OpenSelectionButton"
+                Content="Kijelölő megnyitása"
+                Width="220"
+                Height="45"/>
+
+            <Button
+                Name="TestCaptureButton"
+                Content="Capture teszt"
+                Width="220"
+                Height="45"/>
+
         </StackPanel>
 
     </Grid>
