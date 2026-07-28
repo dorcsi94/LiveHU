@@ -41,7 +41,6 @@
     <Folder Include="Helpers\" />
     <Folder Include="Models\" />
     <Folder Include="Controls\" />
-    <Folder Include="Views\" />
     <Folder Include="Settings\" />
     <Folder Include="Translation\" />
     <Folder Include="OCR\" />
@@ -49,8 +48,14 @@
     <Folder Include="Services\" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2526" />
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.3.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\OverlayWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
 
   <!--
