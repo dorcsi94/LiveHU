@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "LiveHU (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "LiveHU (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
