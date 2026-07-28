@@ -1,5 +1,8 @@
-using LiveHU.Services;
+﻿using LiveHU.Services;
 using Microsoft.UI.Xaml;
+using System;
+using System.IO;
+using System.Threading.Tasks;
 
 namespace LiveHU;
 
@@ -28,17 +31,34 @@ public sealed partial class MainWindow : Window
         _selectionService.Show();
     }
 
-    private void TestCaptureButton_Click(object sender, RoutedEventArgs e)
+    private async void TestCaptureButton_Click(object sender, RoutedEventArgs e)
     {
-        if (_captureService.IsCapturing)
+        try
         {
-            _captureService.StopCapture();
-            TestCaptureButton.Content = "Capture teszt";
+            TestCaptureButton.IsEnabled = false;
+            CaptureStatusTextBlock.Text = "Képernyőkép készítése…";
+
+            var region = _selectionService.GetRegion();
+            _selectionService.Hide();
+
+            await Task.Delay(150);
+
+            string outputPath = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),
+                "LiveHU",
+                "capture.png");
+
+            string savedPath = await _captureService.CaptureAsync(region, outputPath);
+            CaptureStatusTextBlock.Text = $"Képernyőkép elkészült: {savedPath}";
         }
-        else
+        catch (Exception exception)
         {
-            _captureService.StartCapture();
-            TestCaptureButton.Content = "Capture le�ll�t�sa";
+            CaptureStatusTextBlock.Text = $"Hiba: {exception.Message}";
+        }
+        finally
+        {
+            _selectionService.ShowExisting();
+            TestCaptureButton.IsEnabled = true;
         }
     }
 }

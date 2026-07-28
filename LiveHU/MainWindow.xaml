@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Window
     x:Class="LiveHU.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -13,58 +13,69 @@
     </Window.SystemBackdrop>
 
     <Grid Padding="20">
-
         <StackPanel Spacing="15">
 
             <TextBlock
                 Text="LiveHU"
                 FontSize="32"
-                FontWeight="Bold"/>
+                FontWeight="Bold" />
 
             <TextBlock
                 Text="Élő játékfordító"
                 FontSize="18"
-                Opacity="0.75"/>
+                Opacity="0.75" />
 
             <Border
-                CornerRadius="10"
                 Padding="15"
                 BorderBrush="Gray"
-                BorderThickness="1">
+                BorderThickness="1"
+                CornerRadius="10">
 
                 <StackPanel>
 
                     <TextBlock
                         Text="Állapot"
-                        FontWeight="SemiBold"/>
+                        FontWeight="SemiBold" />
 
                     <TextBlock
-                        Text="Készen áll"/>
+                        Text="Készen áll" />
 
                 </StackPanel>
 
             </Border>
 
             <Button
-                Name="OpenOverlayButton"
-                Content="Overlay megnyitása"
+                x:Name="OpenOverlayButton"
                 Width="220"
-                Height="45"/>
+                Height="45"
+                Content="Overlay megnyitása" />
 
             <Button
-                Name="OpenSelectionButton"
-                Content="Kijelölő megnyitása"
+                x:Name="OpenSelectionButton"
                 Width="220"
-                Height="45"/>
+                Height="45"
+                Content="Kijelölő megnyitása" />
 
             <Button
-                Name="TestCaptureButton"
-                Content="Capture teszt"
+                x:Name="TestCaptureButton"
                 Width="220"
-                Height="45"/>
+                Height="45"
+                Content="Képernyőkép mentése" />
+
+            <Button
+                x:Name="TestOcrButton"
+                Width="220"
+                Height="45"
+                Content="OCR teszt" />
+
+            <TextBlock
+                x:Name="CaptureStatusTextBlock"
+                MaxWidth="500"
+                Opacity="0.8"
+                Text="Nyisd meg és helyezd el a kijelölőkeretet, majd készíts képet."
+                TextWrapping="Wrap"/>
 
         </StackPanel>
-
     </Grid>
 
 </Window>
